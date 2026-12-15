@@ -1,9 +1,9 @@
 import { Link, useParams } from "react-router";
-import { trips, start, end } from "../data/Trips";
+import { start, end } from "../data/Trips";
 import type { Trip } from "../types/Trip";
 import { IoMdArrowBack } from "react-icons/io";
 
-export default function TripDetailPage() {
+export default function TripDetailPage({ trips }: { trips: Trip[] }) {
   const { id } = useParams();
 
   let result: Trip | undefined = trips.find((t) => t.id === id);
