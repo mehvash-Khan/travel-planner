@@ -1,5 +1,18 @@
 import type { Trip } from "../types/Trip";
 
+export const start: Intl.DateTimeFormatOptions = {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+};
+
+export const end: Intl.DateTimeFormatOptions = {
+  day: "numeric",
+  year: "numeric",
+  month: "short",
+  timeZone: "UTC",
+};
+
 export const trips: Trip[] = [
   {
     id: "1",

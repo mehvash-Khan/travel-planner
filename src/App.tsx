@@ -3,7 +3,7 @@ import TripCard from "./components/TripCard";
 import { trips } from "./data/Trips";
 import type { Trip } from "./types/Trip";
 import { Routes, Route } from "react-router";
-import TripDetailPage from "./components/TripDetailPage";
+import TripDetailPage from "./pages/TripDetailPage";
 
 function App() {
   return (

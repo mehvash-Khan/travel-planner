@@ -3,23 +3,11 @@ import { FaHourglassEnd } from "react-icons/fa";
 import { MdOutlineDoneOutline } from "react-icons/md";
 import { SlCalender } from "react-icons/sl";
 import { Link } from "react-router";
+import { start, end } from "../data/Trips";
 
 export default function TripCard({ trip }: { trip: Trip }) {
   const startdate = new Date(trip.startDate);
   const enddate = new Date(trip.endDate);
-
-  const start: Intl.DateTimeFormatOptions = {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  };
-
-  const end: Intl.DateTimeFormatOptions = {
-    day: "numeric",
-    year: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  };
 
   return (
     <Link to={`/trips/${trip.id}`}>
