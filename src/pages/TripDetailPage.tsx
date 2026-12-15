@@ -1,9 +1,18 @@
 import { Link, useParams } from "react-router";
 import { start, end } from "../data/Trips";
 import type { Trip } from "../types/Trip";
-import { IoMdArrowBack } from "react-icons/io";
 
-export default function TripDetailPage({ trips }: { trips: Trip[] }) {
+import BackButton from "../components/BackButton";
+
+export default function TripDetailPage({
+  trips,
+  onDelete,
+  onEdit,
+}: {
+  trips: Trip[];
+  onDelete: (id: string) => void;
+  onEdit: (id: string) => void;
+}) {
   const { id } = useParams();
 
   let result: Trip | undefined = trips.find((t) => t.id === id);
@@ -29,9 +38,6 @@ export default function TripDetailPage({ trips }: { trips: Trip[] }) {
   return (
     <>
       <div className="align-center mx-auto mt-20 h-fit max-w-3xl rounded-2xl bg-blue-100 py-10">
-        <Link to="/" className="inline-flex items-center gap-1 pl-4">
-          <IoMdArrowBack size={15} /> <span>Back to trips</span>
-        </Link>
         <div className="grid gap-10 px-10 py-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           <div className="col-span-3 pb-10 text-center text-4xl md:text-5xl">
             Your trip to{" "}
@@ -84,11 +90,16 @@ export default function TripDetailPage({ trips }: { trips: Trip[] }) {
           <div className="col-span-3">Currency</div>
           <div className="col-span-3">
             {" "}
-            <button className="w-1/2">Edit trip</button>
-            <button className="w-1/2">Delete trip</button>
+            <button className="w-1/2" onClick={() => onEdit(trip.id)}>
+              Edit trip
+            </button>
+            <button className="w-1/2" onClick={() => onDelete(trip.id)}>
+              Delete trip
+            </button>
           </div>
         </div>
       </div>
+      <BackButton />
     </>
   );
 }
