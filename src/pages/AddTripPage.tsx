@@ -1,7 +1,15 @@
 import { useState } from "react";
 import type { TripStatus } from "../types/TripStatus";
+import type { Trip } from "../types/Trip";
+import { useNavigate } from "react-router";
 
-export default function AddTripPage() {
+type AddTripPageProps = {
+  onAdd: (trip: Trip) => void;
+};
+
+export default function AddTripPage({ onAdd }: AddTripPageProps) {
+  const navigate = useNavigate();
+
   const [destination, setDestination] = useState("");
   const [country, setCountry] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -13,8 +21,34 @@ export default function AddTripPage() {
   const inputClass =
     "w-full rounded-lg border border-slate-300 px-3 py-2 bg-white";
 
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!destination || !country || !startDate || !endDate || !budget) {
+      setError("Please fill in every field.");
+      return;
+    }
+    if (endDate < startDate) {
+      setError("The end date can't be before the start date.");
+      return;
+    }
+    const newTrip: Trip = {
+      id: crypto.randomUUID(),
+      destination,
+      country,
+      startDate,
+      endDate,
+      budget: Number(budget),
+      status,
+    };
+    onAdd(newTrip);
+    navigate("/");
+  }
+
   return (
-    <div className="align-center mx-auto mt-20 h-fit max-w-3xl rounded-2xl bg-blue-100 px-10 py-10">
+    <form
+      className="align-center mx-auto mt-20 h-fit max-w-3xl rounded-2xl bg-blue-100 px-10 py-10"
+      onSubmit={handleSubmit}
+    >
       <label>
         Destination
         <input
@@ -87,6 +121,6 @@ export default function AddTripPage() {
       >
         Save trip
       </button>
-    </div>
+    </form>
   );
 }

@@ -19,7 +19,7 @@ function App() {
           path="/"
           element={
             <div className="grid gap-4 px-40 pt-20 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-              {trips.map((trip: Trip) => (
+              {alltrips.map((trip: Trip) => (
                 <TripCard key={trip.id} trip={trip} />
               ))}
             </div>
@@ -30,7 +30,14 @@ function App() {
 
           element={<TripDetailPage trips={alltrips} />}
         />
-        <Route path="/trips/new" element={<AddTripPage />} />
+        <Route
+          path="/trips/new"
+          element={
+            <AddTripPage
+              onAdd={(newTrip) => setAllTrips([...alltrips, newTrip])}
+            />
+          }
+        />
         <Route path="*" element={<p>Page not found</p>} />
       </Routes>
     </>
