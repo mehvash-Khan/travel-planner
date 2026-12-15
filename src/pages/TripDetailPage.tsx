@@ -11,6 +11,17 @@ export default function TripDetailPage() {
   const startdate = new Date(trip.startDate);
   const enddate = new Date(trip.endDate);
 
+  const utc1 = Date.UTC(
+    startdate.getFullYear(),
+    startdate.getMonth(),
+    startdate.getDate(),
+  );
+  const utc2 = Date.UTC(
+    enddate.getFullYear(),
+    enddate.getMonth(),
+    enddate.getDate(),
+  );
+
   return (
     <>
       <div className="align-center m-10 h-fit w-3/4 rounded-2xl bg-blue-100 py-10">
@@ -50,7 +61,10 @@ export default function TripDetailPage() {
               </span>{" "}
               Duration
             </div>
-            <div>{trip.endDate}</div>
+            <div>
+              {" "}
+              {Math.abs(Math.floor((utc2 - utc1) / (1000 * 60 * 60 * 24)))} days
+            </div>
           </div>
           <div>
             <div className="font-bold">
