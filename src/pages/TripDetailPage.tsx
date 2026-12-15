@@ -6,8 +6,12 @@ import { IoMdArrowBack } from "react-icons/io";
 export default function TripDetailPage() {
   const { id } = useParams();
 
-  let result: Trip[] = trips.filter((t) => t.id === id);
-  let trip = result[0];
+  let result: Trip | undefined = trips.find((t) => t.id === id);
+  let trip = result;
+  if (!trip) {
+    return <p>Trip not found</p>;
+  }
+
   const startdate = new Date(trip.startDate);
   const enddate = new Date(trip.endDate);
 
@@ -24,12 +28,12 @@ export default function TripDetailPage() {
 
   return (
     <>
-      <div className="align-center m-10 h-fit w-3/4 rounded-2xl bg-blue-100 py-10">
+      <div className="align-center mx-auto mt-20 h-fit max-w-3xl rounded-2xl bg-blue-100 py-10">
         <Link to="/" className="inline-flex items-center gap-1 pl-4">
           <IoMdArrowBack size={15} /> <span>Back to trips</span>
         </Link>
-        <div className="grid grid-cols-3 gap-10 px-10 py-10">
-          <div className="font col-span-3 bg-clip-text pb-10 text-center text-4xl md:text-5xl">
+        <div className="grid gap-10 px-10 py-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <div className="col-span-3 pb-10 text-center text-4xl md:text-5xl">
             Your trip to{" "}
             <div className="inline bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 bg-clip-text text-center text-4xl font-bold text-transparent md:text-5xl">
               {trip.country}
@@ -63,7 +67,8 @@ export default function TripDetailPage() {
             </div>
             <div>
               {" "}
-              {Math.abs(Math.floor((utc2 - utc1) / (1000 * 60 * 60 * 24)))} days
+              {Math.abs(Math.floor((utc2 - utc1) / (1000 * 60 * 60 * 24)))}
+              days
             </div>
           </div>
           <div>

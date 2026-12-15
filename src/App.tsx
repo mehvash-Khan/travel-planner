@@ -1,4 +1,4 @@
-import { useState } from "react";
+//import { useState } from "react";
 import TripCard from "./components/TripCard";
 import { trips } from "./data/Trips";
 import type { Trip } from "./types/Trip";
