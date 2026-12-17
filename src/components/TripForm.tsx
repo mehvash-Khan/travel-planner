@@ -50,7 +50,10 @@ export default function TripForm({
     navigate("/");
   }
   return (
-    <form className="align-center mx-auto mt-20 h-fit max-w-3xl rounded-2xl bg-blue-100 px-10 py-10">
+    <form
+      className="align-center mx-auto mt-20 h-fit max-w-3xl rounded-2xl bg-blue-100 px-10 py-10"
+      onSubmit={(e) => handleSubmit(e)}
+    >
       <label>
         Destination
         <input
@@ -120,7 +123,6 @@ export default function TripForm({
       <button
         type="submit"
         className="mt-5 rounded-lg bg-pink-500 px-2 py-2 text-white hover:bg-pink-600"
-        onSubmit={(e) => handleSubmit(e)}
       >
         {type} trip
       </button>

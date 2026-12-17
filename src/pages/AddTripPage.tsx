@@ -11,13 +11,13 @@ export default function AddTripPage({
 }: {
   type: "add" | "update";
   onSave: (trip: Trip) => void;
-  trips: Trip[];
+  trips?: Trip[];
 }) {
   const { id } = useParams();
 
   let trip: Trip | undefined = trips?.find((t: Trip) => t.id === id);
 
-  if (!trip) return <TripNotFound />;
+  if (type === "update" && !trip) return <TripNotFound />;
 
   return (
     <>
@@ -26,3 +26,4 @@ export default function AddTripPage({
     </>
   );
 }
+1;
