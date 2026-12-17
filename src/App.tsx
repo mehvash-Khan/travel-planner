@@ -4,10 +4,11 @@ import { trips } from "./data/Trips";
 import type { Trip } from "./types/Trip";
 import { Routes, Route, Link, useNavigate } from "react-router";
 import TripDetailPage from "./pages/TripDetailPage";
-import AddTripPage from "./pages/AddTripPage";
+import TripFormPage from "./pages/TripFormPage";
+import ShowAllTripsPage from "./pages/ShowAllTripsPage";
 
 function App() {
-  let [alltrips, setAllTrips] = useState<Trip[]>(trips);
+  const [alltrips, setAllTrips] = useState<Trip[]>(trips);
   const navigate = useNavigate();
 
   function deleteTrip(id: string) {
@@ -27,25 +28,7 @@ function App() {
       </h1>
       <hr></hr>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <>
-              <div className="grid gap-4 px-40 pt-20 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                {alltrips.map((trip: Trip) => (
-                  <TripCard key={trip.id} trip={trip} />
-                ))}
-
-                <Link
-                  to="/trips/new"
-                  className="flex items-center justify-center rounded-2xl border border-pink-400 py-5 text-center text-5xl text-pink-400"
-                >
-                  +
-                </Link>
-              </div>
-            </>
-          }
-        />
+        <Route path="/" element={<ShowAllTripsPage alltrips={alltrips} />} />
 
         <Route
           path="/trips/:id"
@@ -61,7 +44,7 @@ function App() {
         <Route
           path="/trips/new"
           element={
-            <AddTripPage
+            <TripFormPage
               trips={alltrips}
               type="add"
               onSave={(newTrip) => setAllTrips([...alltrips, newTrip])}
@@ -71,7 +54,7 @@ function App() {
         <Route
           path="/trips/:id/update"
           element={
-            <AddTripPage
+            <TripFormPage
               type="update"
               trips={alltrips}
               onSave={(newTrip) => {

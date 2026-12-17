@@ -4,7 +4,7 @@ import TripForm from "../components/TripForm";
 import { useParams } from "react-router";
 import TripNotFound from "./TripNotFound";
 
-export default function AddTripPage({
+export default function TripFormPage({
   type,
   onSave,
   trips,
@@ -26,4 +26,3 @@ export default function AddTripPage({
     </>
   );
 }
-1;
