@@ -62,6 +62,7 @@ function App() {
           path="/trips/new"
           element={
             <AddTripPage
+              trips={alltrips}
               type="add"
               onSave={(newTrip) => setAllTrips([...alltrips, newTrip])}
             />
@@ -74,7 +75,6 @@ function App() {
               type="update"
               trips={alltrips}
               onSave={(newTrip) => {
-                console.log(newTrip);
                 setAllTrips(
                   alltrips.map((trip) =>
                     trip.id === newTrip.id ? newTrip : trip,

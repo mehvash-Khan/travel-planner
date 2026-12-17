@@ -120,7 +120,7 @@ export default function TripForm({
       <button
         type="submit"
         className="mt-5 rounded-lg bg-pink-500 px-2 py-2 text-white hover:bg-pink-600"
-        onClick={(e) => handleSubmit(e)}
+        onSubmit={(e) => handleSubmit(e)}
       >
         {type} trip
       </button>
