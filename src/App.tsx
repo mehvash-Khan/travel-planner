@@ -5,7 +5,6 @@ import type { Trip } from "./types/Trip";
 import { Routes, Route, Link, useNavigate } from "react-router";
 import TripDetailPage from "./pages/TripDetailPage";
 import AddTripPage from "./pages/AddTripPage";
-import UpdateTrip from "./pages/UpdateTrip";
 
 function App() {
   let [alltrips, setAllTrips] = useState<Trip[]>(trips);
@@ -63,16 +62,25 @@ function App() {
           path="/trips/new"
           element={
             <AddTripPage
-              onAdd={(newTrip) => setAllTrips([...alltrips, newTrip])}
+              type="add"
+              onSave={(newTrip) => setAllTrips([...alltrips, newTrip])}
             />
           }
         />
         <Route
           path="/trips/:id/update"
           element={
-            <UpdateTrip
+            <AddTripPage
+              type="update"
               trips={alltrips}
-              onAdd={(newTrip) => setAllTrips([...alltrips, newTrip])}
+              onSave={(newTrip) => {
+                console.log(newTrip);
+                setAllTrips(
+                  alltrips.map((trip) =>
+                    trip.id === newTrip.id ? newTrip : trip,
+                  ),
+                );
+              }}
             />
           }
         />

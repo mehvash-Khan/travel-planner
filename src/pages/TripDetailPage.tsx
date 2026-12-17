@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import { start, end } from "../data/Trips";
 import type { Trip } from "../types/Trip";
 

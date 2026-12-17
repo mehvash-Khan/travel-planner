@@ -3,18 +3,14 @@ import { useState } from "react";
 import type { Trip } from "../types/Trip";
 import type { TripStatus } from "../types/TripStatus";
 
-type AddTripPageProps = {
-  onAdd: (trip: Trip) => void;
-};
-
 export default function TripForm({
   trip,
   type,
-  onAdd,
+  onSave,
 }: {
-  trip?: Trip | null;
-  type: string;
-  onAdd: AddTripPageProps;
+  trip?: Trip;
+  type: "add" | "update";
+  onSave: (trip: Trip) => void;
 }) {
   const navigate = useNavigate();
 
@@ -29,44 +25,29 @@ export default function TripForm({
     "w-full rounded-lg border border-slate-300 px-3 py-2 bg-white";
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    if (type === "add") {
-      e.preventDefault();
-      if (!destination || !country || !startDate || !endDate || !budget) {
-        setError("Please fill in every field.");
-        return;
-      }
-      if (endDate < startDate) {
-        setError("The end date can't be before the start date.");
-        return;
-      }
-      const newTrip: Trip = {
-        id: crypto.randomUUID(),
-        destination,
-        country,
-        startDate,
-        endDate,
-        budget: Number(budget),
-        status,
-      };
-      onAdd(newTrip);
-      navigate("/");
-    } else {
-      if (endDate < startDate) {
-        setError("The end date can't be before the start date.");
-        return;
-      }
-      const newTrip: Trip = {
-        id: crypto.randomUUID(),
-        destination,
-        country,
-        startDate,
-        endDate,
-        budget: Number(budget),
-        status,
-      };
-      onAdd(newTrip);
-      navigate("/");
+    e.preventDefault();
+
+    if (!destination || !country || !startDate || !endDate || !budget) {
+      setError("Please fill in every field.");
+      return;
     }
+    if (endDate < startDate) {
+      setError("The end date can't be before the start date.");
+      return;
+    }
+
+    const newTrip: Trip = {
+      id: trip?.id ?? crypto.randomUUID(),
+      destination,
+      country,
+      startDate,
+      endDate,
+      budget: Number(budget),
+      status,
+    };
+
+    onSave(newTrip);
+    navigate("/");
   }
   return (
     <form className="align-center mx-auto mt-20 h-fit max-w-3xl rounded-2xl bg-blue-100 px-10 py-10">
@@ -139,7 +120,7 @@ export default function TripForm({
       <button
         type="submit"
         className="mt-5 rounded-lg bg-pink-500 px-2 py-2 text-white hover:bg-pink-600"
-        onSubmit={(e) => handleSubmit(e)}
+        onClick={(e) => handleSubmit(e)}
       >
         {type} trip
       </button>
