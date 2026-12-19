@@ -1,13 +1,13 @@
-import type { Trip } from "../types/Trip";
 import { FaHourglassEnd } from "react-icons/fa";
 import { MdOutlineDoneOutline } from "react-icons/md";
 import { SlCalender } from "react-icons/sl";
 import { Link } from "react-router";
 import { start, end } from "../data/Trips";
+import type { ApiTrip } from "../api/trips";
 
-export default function TripCard({ trip }: { trip: Trip }) {
-  const startdate = new Date(trip.startDate);
-  const enddate = new Date(trip.endDate);
+export default function TripCard({ trip }: { trip: ApiTrip }) {
+  const start_date = new Date(trip.start_date);
+  const end_date = new Date(trip.end_date);
 
   return (
     <Link to={`/trips/${trip.id}`}>
@@ -34,8 +34,8 @@ export default function TripCard({ trip }: { trip: Trip }) {
         <div className="grid grid-cols-2 px-2 py-1 pl-5">
           <div className="col-span-1 text-left">date</div>
           <div className="col-span-1 pr-5 text-right">
-            {startdate.toLocaleDateString("en-US", start)} -{" "}
-            {enddate.toLocaleDateString("en-US", end)}
+            {start_date.toLocaleDateString("en-US", start)} -{" "}
+            {end_date.toLocaleDateString("en-US", end)}
           </div>
         </div>
         <div className="grid grid-cols-2 py-1 pl-5">

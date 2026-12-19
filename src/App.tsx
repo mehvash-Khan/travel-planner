@@ -1,14 +1,27 @@
-import { useState } from "react";
-import TripCard from "./components/TripCard";
-import { trips } from "./data/Trips";
-import type { Trip } from "./types/Trip";
-import { Routes, Route, Link, useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { Routes, Route, useNavigate } from "react-router";
 import TripDetailPage from "./pages/TripDetailPage";
 import TripFormPage from "./pages/TripFormPage";
 import ShowAllTripsPage from "./pages/ShowAllTripsPage";
+import { getTrip, type ApiTrip } from "./api/trips";
 
 function App() {
-  const [alltrips, setAllTrips] = useState<Trip[]>(trips);
+  const [alltrips, setAllTrips] = useState<ApiTrip[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const tripsResponse = await getTrip();
+        if (!tripsResponse) throw new Error();
+        setAllTrips(tripsResponse);
+      } catch (Error) {
+        console.log(Error);
+      }
+    }
+    load();
+  }, []);
+
   const navigate = useNavigate();
 
   function deleteTrip(id: string) {
@@ -20,6 +33,7 @@ function App() {
   function editTrip(id: string) {
     navigate(`/trips/${id}/update`);
   }
+  getTrip();
 
   return (
     <>

@@ -3,26 +3,27 @@ import { start, end } from "../data/Trips";
 import type { Trip } from "../types/Trip";
 
 import BackButton from "../components/BackButton";
+import type { ApiTrip } from "../api/trips";
 
 export default function TripDetailPage({
   trips,
   onDelete,
   onEdit,
 }: {
-  trips: Trip[];
+  trips: ApiTrip[];
   onDelete: (id: string) => void;
   onEdit: (id: string) => void;
 }) {
   const { id } = useParams();
 
-  let result: Trip | undefined = trips.find((t) => t.id === id);
+  let result: ApiTrip | undefined = trips.find((t) => t.id === id);
   let trip = result;
   if (!trip) {
     return <p>Trip not found</p>;
   }
 
-  const startdate = new Date(trip.startDate);
-  const enddate = new Date(trip.endDate);
+  const startdate = new Date(trip.start_date);
+  const enddate = new Date(trip.end_date);
 
   const utc1 = Date.UTC(
     startdate.getFullYear(),

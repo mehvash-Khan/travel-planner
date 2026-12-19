@@ -2,22 +2,23 @@ import { useNavigate } from "react-router";
 import { useState } from "react";
 import type { Trip } from "../types/Trip";
 import type { TripStatus } from "../types/TripStatus";
+import type { ApiTrip } from "../api/trips";
 
 export default function TripForm({
   trip,
   type,
   onSave,
 }: {
-  trip?: Trip;
+  trip?: ApiTrip;
   type: "add" | "update";
-  onSave: (trip: Trip) => void;
+  onSave: (trip: ApiTrip) => void;
 }) {
   const navigate = useNavigate();
 
   const [destination, setDestination] = useState(trip?.destination ?? "");
   const [country, setCountry] = useState(trip?.country ?? "");
-  const [startDate, setStartDate] = useState(trip?.startDate ?? "");
-  const [endDate, setEndDate] = useState(trip?.endDate ?? "");
+  const [startDate, setStartDate] = useState(trip?.start_date ?? "");
+  const [endDate, setEndDate] = useState(trip?.end_date ?? "");
   const [budget, setBudget] = useState(trip?.budget?.toString() ?? "");
   const [status, setStatus] = useState<TripStatus>(trip?.status ?? "planning");
   const [error, setError] = useState("");

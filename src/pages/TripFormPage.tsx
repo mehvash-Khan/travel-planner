@@ -3,6 +3,7 @@ import BackButton from "../components/BackButton";
 import TripForm from "../components/TripForm";
 import { useParams } from "react-router";
 import TripNotFound from "./TripNotFound";
+import type { ApiTrip } from "../api/trips";
 
 export default function TripFormPage({
   type,
@@ -10,12 +11,12 @@ export default function TripFormPage({
   trips,
 }: {
   type: "add" | "update";
-  onSave: (trip: Trip) => void;
-  trips?: Trip[];
+  onSave: (trip: ApiTrip) => void;
+  trips?: ApiTrip[];
 }) {
   const { id } = useParams();
 
-  let trip: Trip | undefined = trips?.find((t: Trip) => t.id === id);
+  let trip: ApiTrip | undefined = trips?.find((t: ApiTrip) => t.id === id);
 
   if (type === "update" && !trip) return <TripNotFound />;
 
