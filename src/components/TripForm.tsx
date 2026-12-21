@@ -10,7 +10,7 @@ export default function TripForm({
 }: {
   trip?: Trip;
   type: "add" | "update";
-  onSave: (trip: Trip) => void;
+  onSave: (trip: Trip) => Promise<void>;
 }) {
   const navigate = useNavigate();
 
@@ -24,7 +24,7 @@ export default function TripForm({
   const inputClass =
     "w-full rounded-lg border border-slate-300 px-3 py-2 bg-white";
 
-  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!destination || !country || !startDate || !endDate || !budget) {
@@ -46,7 +46,7 @@ export default function TripForm({
       status,
     };
 
-    onSave(newTrip);
+    await onSave(newTrip);
     navigate("/");
   }
   return (

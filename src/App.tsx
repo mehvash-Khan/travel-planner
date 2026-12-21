@@ -10,15 +10,15 @@ import { createTrip, getTrips, updateTrip, removeTrip } from "./api/trips";
 function App() {
   const [alltrips, setAllTrips] = useState<Trip[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string>(null);
 
   useEffect(() => {
     async function load() {
       try {
         const tripsResponse = await getTrips();
-        if (!tripsResponse) throw new Error();
         setAllTrips(tripsResponse);
-      } catch (error) {
-        console.log(error);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Something went wrong");
       } finally {
         setLoading(false);
       }
@@ -33,8 +33,8 @@ function App() {
       await removeTrip(id);
       setAllTrips(alltrips.filter((trip) => trip.id !== id));
       navigate("/");
-    } catch {
-      console.log("Error");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
     }
   }
 
@@ -49,6 +49,7 @@ function App() {
       </h1>
       <hr></hr>
       {loading && <p className="p-8 text-center">Loading trips…</p>}
+      {error && <p className="p-8 text-center">Error…</p>}
       <Routes>
         <Route path="/" element={<ShowAllTripsPage alltrips={alltrips} />} />
 

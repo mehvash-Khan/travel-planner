@@ -10,7 +10,7 @@ export default function TripFormPage({
   trips,
 }: {
   type: "add" | "update";
-  onSave: (trip: Trip) => void;
+  onSave: (trip: Trip) => Promise<void>;
   trips?: Trip[];
 }) {
   const { id } = useParams();
