@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router";
 import { useState } from "react";
-import type { Trip } from "../types/Trip";
 import type { TripStatus } from "../types/TripStatus";
 import type { ApiTrip } from "../api/trips";
 
@@ -37,13 +36,13 @@ export default function TripForm({
       return;
     }
 
-    const newTrip: Trip = {
+    const newTrip: ApiTrip = {
       id: trip?.id ?? crypto.randomUUID(),
       destination,
       country,
-      startDate,
-      endDate,
-      budget: Number(budget),
+      start_date: startDate,
+      end_date: endDate,
+      budget,
       status,
     };
 

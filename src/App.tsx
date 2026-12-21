@@ -3,7 +3,13 @@ import { Routes, Route, useNavigate } from "react-router";
 import TripDetailPage from "./pages/TripDetailPage";
 import TripFormPage from "./pages/TripFormPage";
 import ShowAllTripsPage from "./pages/ShowAllTripsPage";
-import { getTrip, type ApiTrip } from "./api/trips";
+import {
+  createTrip,
+  getTrip,
+  updateTrip,
+  removeTrip,
+  type ApiTrip,
+} from "./api/trips";
 
 function App() {
   const [alltrips, setAllTrips] = useState<ApiTrip[]>([]);
@@ -26,9 +32,9 @@ function App() {
 
   const navigate = useNavigate();
 
-  function deleteTrip(id: string) {
-    let trips = alltrips.filter((trip) => trip.id !== id);
-    setAllTrips(trips);
+  async function deleteTrip(id: string) {
+    await removeTrip(id);
+    setAllTrips(alltrips.filter((trip) => trip.id !== id));
     navigate("/");
   }
 
@@ -62,7 +68,10 @@ function App() {
             <TripFormPage
               trips={alltrips}
               type="add"
-              onSave={(newTrip) => setAllTrips([...alltrips, newTrip])}
+              onSave={async (newTrip) => {
+                const saved = await createTrip(newTrip);
+                setAllTrips([...alltrips, saved]);
+              }}
             />
           }
         />
@@ -72,11 +81,10 @@ function App() {
             <TripFormPage
               type="update"
               trips={alltrips}
-              onSave={(newTrip) => {
+              onSave={async (newTrip) => {
+                const saved = await updateTrip(newTrip);
                 setAllTrips(
-                  alltrips.map((trip) =>
-                    trip.id === newTrip.id ? newTrip : trip,
-                  ),
+                  alltrips.map((trip) => (trip.id === saved.id ? saved : trip)),
                 );
               }}
             />

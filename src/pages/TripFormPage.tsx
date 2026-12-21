@@ -1,4 +1,3 @@
-import type { Trip } from "../types/Trip";
 import BackButton from "../components/BackButton";
 import TripForm from "../components/TripForm";
 import { useParams } from "react-router";

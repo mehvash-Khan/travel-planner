@@ -1,6 +1,5 @@
 import { useParams } from "react-router";
 import { start, end } from "../data/Trips";
-import type { Trip } from "../types/Trip";
 
 import BackButton from "../components/BackButton";
 import type { ApiTrip } from "../api/trips";
@@ -11,7 +10,7 @@ export default function TripDetailPage({
   onEdit,
 }: {
   trips: ApiTrip[];
-  onDelete: (id: string) => void;
+  onDelete: (id: string) => Promise<void>;
   onEdit: (id: string) => void;
 }) {
   const { id } = useParams();
