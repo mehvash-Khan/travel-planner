@@ -21,8 +21,8 @@ function App() {
         const tripsResponse = await getTrip();
         if (!tripsResponse) throw new Error();
         setAllTrips(tripsResponse);
-      } catch (Error) {
-        console.log(Error);
+      } catch (error) {
+        console.log(error);
       } finally {
         setLoading(false);
       }
@@ -33,9 +33,13 @@ function App() {
   const navigate = useNavigate();
 
   async function deleteTrip(id: string) {
-    await removeTrip(id);
-    setAllTrips(alltrips.filter((trip) => trip.id !== id));
-    navigate("/");
+    try {
+      await removeTrip(id);
+      setAllTrips(alltrips.filter((trip) => trip.id !== id));
+      navigate("/");
+    } catch {
+      console.log("Error");
+    }
   }
 
   function editTrip(id: string) {
@@ -48,6 +52,7 @@ function App() {
         Your Trip planner
       </h1>
       <hr></hr>
+      {loading && <p className="p-8 text-center">Loading trips…</p>}
       <Routes>
         <Route path="/" element={<ShowAllTripsPage alltrips={alltrips} />} />
 

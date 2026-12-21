@@ -14,15 +14,9 @@ export type ApiTrip = {
 
 export async function getTrip() {
   const tripResponse = await fetch(`${API_URL}/trips`);
-  try {
-    if (!tripResponse.ok) {
-      throw new Error();
-    }
-    const trips: ApiTrip[] = await tripResponse.json();
-    return trips;
-  } catch (error) {
-    console.log(error);
-  }
+
+  const trips: ApiTrip[] = await tripResponse.json();
+  return trips;
 }
 
 export async function createTrip(trip: ApiTrip): Promise<ApiTrip> {
