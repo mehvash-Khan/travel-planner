@@ -3,22 +3,18 @@ import { Routes, Route, useNavigate } from "react-router";
 import TripDetailPage from "./pages/TripDetailPage";
 import TripFormPage from "./pages/TripFormPage";
 import ShowAllTripsPage from "./pages/ShowAllTripsPage";
-import {
-  createTrip,
-  getTrip,
-  updateTrip,
-  removeTrip,
-  type ApiTrip,
-} from "./api/trips";
+import type { Trip } from "./types/Trip";
+
+import { createTrip, getTrips, updateTrip, removeTrip } from "./api/trips";
 
 function App() {
-  const [alltrips, setAllTrips] = useState<ApiTrip[]>([]);
+  const [alltrips, setAllTrips] = useState<Trip[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function load() {
       try {
-        const tripsResponse = await getTrip();
+        const tripsResponse = await getTrips();
         if (!tripsResponse) throw new Error();
         setAllTrips(tripsResponse);
       } catch (error) {

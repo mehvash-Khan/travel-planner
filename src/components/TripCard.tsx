@@ -3,11 +3,12 @@ import { MdOutlineDoneOutline } from "react-icons/md";
 import { SlCalender } from "react-icons/sl";
 import { Link } from "react-router";
 import { start, end } from "../data/Trips";
-import type { ApiTrip } from "../api/trips";
 
-export default function TripCard({ trip }: { trip: ApiTrip }) {
-  const start_date = new Date(trip.start_date);
-  const end_date = new Date(trip.end_date);
+import type { Trip } from "../types/Trip";
+
+export default function TripCard({ trip }: { trip: Trip }) {
+  const start_date = new Date(trip.startDate);
+  const end_date = new Date(trip.endDate);
 
   return (
     <Link to={`/trips/${trip.id}`}>

@@ -2,27 +2,28 @@ import { useParams } from "react-router";
 import { start, end } from "../data/Trips";
 
 import BackButton from "../components/BackButton";
-import type { ApiTrip } from "../api/trips";
+
+import type { Trip } from "../types/Trip";
 
 export default function TripDetailPage({
   trips,
   onDelete,
   onEdit,
 }: {
-  trips: ApiTrip[];
+  trips: Trip[];
   onDelete: (id: string) => Promise<void>;
   onEdit: (id: string) => void;
 }) {
   const { id } = useParams();
 
-  let result: ApiTrip | undefined = trips.find((t) => t.id === id);
+  let result: Trip | undefined = trips.find((t) => t.id === id);
   let trip = result;
   if (!trip) {
     return <p>Trip not found</p>;
   }
 
-  const startdate = new Date(trip.start_date);
-  const enddate = new Date(trip.end_date);
+  const startdate = new Date(trip.startDate);
+  const enddate = new Date(trip.endDate);
 
   const utc1 = Date.UTC(
     startdate.getFullYear(),

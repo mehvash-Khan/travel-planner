@@ -1,16 +1,12 @@
 import TripCard from "../components/TripCard";
 import { Link } from "react-router";
-import type { ApiTrip } from "../api/trips";
+import type { Trip } from "../types/Trip";
 
-export default function ShowAllTripsPage({
-  alltrips,
-}: {
-  alltrips: ApiTrip[];
-}) {
+export default function ShowAllTripsPage({ alltrips }: { alltrips: Trip[] }) {
   return (
     <>
       <div className="grid gap-4 px-40 pt-20 sm:grid-cols-1 md:grid-cols-2 md:px-20 lg:grid-cols-3">
-        {alltrips.map((trip: ApiTrip) => (
+        {alltrips.map((trip: Trip) => (
           <TripCard key={trip.id} trip={trip} />
         ))}
 
