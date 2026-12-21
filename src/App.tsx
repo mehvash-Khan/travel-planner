@@ -17,6 +17,8 @@ function App() {
         setAllTrips(tripsResponse);
       } catch (Error) {
         console.log(Error);
+      } finally {
+        setLoading(false);
       }
     }
     load();
@@ -33,7 +35,6 @@ function App() {
   function editTrip(id: string) {
     navigate(`/trips/${id}/update`);
   }
-  getTrip();
 
   return (
     <>
