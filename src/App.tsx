@@ -6,36 +6,23 @@ import ShowAllTripsPage from "./pages/ShowAllTripsPage";
 import type { Trip } from "./types/Trip";
 
 import { createTrip, getTrips, updateTrip, removeTrip } from "./api/trips";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 function App() {
-  const [alltrips, setAllTrips] = useState<Trip[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string>(null);
+  const { data, isPending, error } = useQuery({
+    queryKey: ["trips"],
+    queryFn: getTrips,
+  });
 
-  useEffect(() => {
-    async function load() {
-      try {
-        const tripsResponse = await getTrips();
-        setAllTrips(tripsResponse);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Something went wrong");
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
-  }, []);
+  const alltrips = data ?? [];
+  const queryClient = useQueryClient();
 
   const navigate = useNavigate();
 
   async function deleteTrip(id: string) {
-    try {
-      await removeTrip(id);
-      setAllTrips(alltrips.filter((trip) => trip.id !== id));
-      navigate("/");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
-    }
+    await removeTrip(id);
+    await queryClient.invalidateQueries({ queryKey: ["trips"] });
+    navigate("/");
   }
 
   function editTrip(id: string) {
@@ -48,8 +35,8 @@ function App() {
         Your Trip planner
       </h1>
       <hr></hr>
-      {loading && <p className="p-8 text-center">Loading trips…</p>}
-      {error && <p className="p-8 text-center">Error…</p>}
+      {isPending && <p className="p-8 text-center">Loading trips…</p>}
+      {error && <p className="p-8 text-center">{error?.message}</p>}
       <Routes>
         <Route path="/" element={<ShowAllTripsPage alltrips={alltrips} />} />
 
@@ -71,8 +58,8 @@ function App() {
               trips={alltrips}
               type="add"
               onSave={async (newTrip) => {
-                const saved = await createTrip(newTrip);
-                setAllTrips([...alltrips, saved]);
+                await createTrip(newTrip);
+                await queryClient.invalidateQueries({ queryKey: ["trips"] });
               }}
             />
           }
@@ -84,10 +71,8 @@ function App() {
               type="update"
               trips={alltrips}
               onSave={async (newTrip) => {
-                const saved = await updateTrip(newTrip);
-                setAllTrips(
-                  alltrips.map((trip) => (trip.id === saved.id ? saved : trip)),
-                );
+                await updateTrip(newTrip);
+                await queryClient.invalidateQueries({ queryKey: ["trips"] });
               }}
             />
           }
