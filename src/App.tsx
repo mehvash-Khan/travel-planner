@@ -23,11 +23,12 @@ function App() {
     try {
       await removeTrip(id);
       await client.invalidateQueries({ queryKey: ["trips"] });
-    } catch (error) {
-      error instanceof Error && setError(error.message);
+      navigate("/");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Could not delete the trip",
+      );
     }
-
-    navigate("/");
   }
 
   function editTrip(id: string) {
