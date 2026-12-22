@@ -1,27 +1,25 @@
-import { useEffect, useState } from "react";
 import { Routes, Route, useNavigate } from "react-router";
 import TripDetailPage from "./pages/TripDetailPage";
 import TripFormPage from "./pages/TripFormPage";
 import ShowAllTripsPage from "./pages/ShowAllTripsPage";
-import type { Trip } from "./types/Trip";
 
 import { createTrip, getTrips, updateTrip, removeTrip } from "./api/trips";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 function App() {
-  const { data, isPending, error } = useQuery({
-    queryKey: ["trips"],
-    queryFn: getTrips,
-  });
-
-  const alltrips = data ?? [];
-  const queryClient = useQueryClient();
+  const client = useQueryClient();
+  const {
+    data: trips,
+    isPending: tripsLoading,
+    error: tripsError,
+    refetch: refetchTrips,
+  } = useQuery({ queryKey: ["trips"], queryFn: getTrips });
 
   const navigate = useNavigate();
-
+  const alltrips = trips ?? [];
   async function deleteTrip(id: string) {
     await removeTrip(id);
-    await queryClient.invalidateQueries({ queryKey: ["trips"] });
+    await refetchTrips();
     navigate("/");
   }
 
@@ -35,8 +33,8 @@ function App() {
         Your Trip planner
       </h1>
       <hr></hr>
-      {isPending && <p className="p-8 text-center">Loading trips…</p>}
-      {error && <p className="p-8 text-center">{error?.message}</p>}
+      {tripsLoading && <p className="p-8 text-center">Loading trips…</p>}
+      {tripsError && <p className="p-8 text-center">{tripsError.message}</p>}
       <Routes>
         <Route path="/" element={<ShowAllTripsPage alltrips={alltrips} />} />
 
@@ -59,7 +57,7 @@ function App() {
               type="add"
               onSave={async (newTrip) => {
                 await createTrip(newTrip);
-                await queryClient.invalidateQueries({ queryKey: ["trips"] });
+                await client.invalidateQueries({ queryKey: ["trips"] });
               }}
             />
           }
@@ -72,7 +70,7 @@ function App() {
               trips={alltrips}
               onSave={async (newTrip) => {
                 await updateTrip(newTrip);
-                await queryClient.invalidateQueries({ queryKey: ["trips"] });
+                await client.invalidateQueries({ queryKey: ["trips"] });
               }}
             />
           }
