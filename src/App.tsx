@@ -5,21 +5,28 @@ import ShowAllTripsPage from "./pages/ShowAllTripsPage";
 
 import { createTrip, getTrips, updateTrip, removeTrip } from "./api/trips";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 
 function App() {
+  const [error, setError] = useState("");
   const client = useQueryClient();
   const {
     data: trips,
     isPending: tripsLoading,
     error: tripsError,
-    refetch: refetchTrips,
   } = useQuery({ queryKey: ["trips"], queryFn: getTrips });
 
   const navigate = useNavigate();
   const alltrips = trips ?? [];
+
   async function deleteTrip(id: string) {
-    await removeTrip(id);
-    await refetchTrips();
+    try {
+      await removeTrip(id);
+      await client.invalidateQueries({ queryKey: ["trips"] });
+    } catch (error) {
+      error instanceof Error && setError(error.message);
+    }
+
     navigate("/");
   }
 
@@ -35,48 +42,51 @@ function App() {
       <hr></hr>
       {tripsLoading && <p className="p-8 text-center">Loading trips…</p>}
       {tripsError && <p className="p-8 text-center">{tripsError.message}</p>}
-      <Routes>
-        <Route path="/" element={<ShowAllTripsPage alltrips={alltrips} />} />
+      {error && <p className="p-8 text-center">{error}</p>}
+      {!tripsLoading && (
+        <Routes>
+          <Route path="/" element={<ShowAllTripsPage alltrips={alltrips} />} />
 
-        <Route
-          path="/trips/:id"
+          <Route
+            path="/trips/:id"
 
-          element={
-            <TripDetailPage
-              trips={alltrips}
-              onDelete={deleteTrip}
-              onEdit={editTrip}
-            />
-          }
-        />
-        <Route
-          path="/trips/new"
-          element={
-            <TripFormPage
-              trips={alltrips}
-              type="add"
-              onSave={async (newTrip) => {
-                await createTrip(newTrip);
-                await client.invalidateQueries({ queryKey: ["trips"] });
-              }}
-            />
-          }
-        />
-        <Route
-          path="/trips/:id/update"
-          element={
-            <TripFormPage
-              type="update"
-              trips={alltrips}
-              onSave={async (newTrip) => {
-                await updateTrip(newTrip);
-                await client.invalidateQueries({ queryKey: ["trips"] });
-              }}
-            />
-          }
-        />
-        <Route path="*" element={<p>Page not found</p>} />
-      </Routes>
+            element={
+              <TripDetailPage
+                trips={alltrips}
+                onDelete={deleteTrip}
+                onEdit={editTrip}
+              />
+            }
+          />
+          <Route
+            path="/trips/new"
+            element={
+              <TripFormPage
+                trips={alltrips}
+                type="add"
+                onSave={async (newTrip) => {
+                  await createTrip(newTrip);
+                  await client.invalidateQueries({ queryKey: ["trips"] });
+                }}
+              />
+            }
+          />
+          <Route
+            path="/trips/:id/update"
+            element={
+              <TripFormPage
+                type="update"
+                trips={alltrips}
+                onSave={async (newTrip) => {
+                  await updateTrip(newTrip);
+                  await client.invalidateQueries({ queryKey: ["trips"] });
+                }}
+              />
+            }
+          />
+          <Route path="*" element={<p>Page not found</p>} />
+        </Routes>
+      )}
     </>
   );
 }
