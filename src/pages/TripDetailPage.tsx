@@ -13,6 +13,8 @@ import {
 import BackButton from "../components/BackButton";
 
 import type { Trip } from "../types/Trip";
+import { useContext } from "react";
+import { CurrencyContext } from "../context/CurrencyContext";
 
 export default function TripDetailPage({
   trips,
@@ -24,6 +26,8 @@ export default function TripDetailPage({
   onEdit: (id: string) => void;
 }) {
   const { id } = useParams();
+
+  const { currency, setCurrency } = useContext(CurrencyContext);
 
   let result: Trip | undefined = trips.find((t) => t.id === id);
   let trip = result;
@@ -48,7 +52,7 @@ export default function TripDetailPage({
   const days = Math.abs(Math.floor((utc2 - utc1) / (1000 * 60 * 60 * 24)));
   const budget = new Intl.NumberFormat("en-AE", {
     style: "currency",
-    currency: "AED",
+    currency: currency,
     maximumFractionDigits: 0,
   }).format(trip.budget);
 
