@@ -128,7 +128,7 @@ export default function TripForm({
               type="number"
               min="0"
               placeholder="5000"
-              className={`${inputClass} mt-0 pl-14`}
+              className={`${inputClass} w-50% mt-0 pl-14`}
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
             />

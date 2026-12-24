@@ -14,7 +14,7 @@ import BackButton from "../components/BackButton";
 
 import type { Trip } from "../types/Trip";
 import { useContext } from "react";
-import { CurrencyContext } from "../context/CurrencyContext";
+import { CurrencyContext } from "../context/CurrencyProvider";
 
 export default function TripDetailPage({
   trips,
