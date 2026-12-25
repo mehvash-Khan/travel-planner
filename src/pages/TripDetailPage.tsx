@@ -110,11 +110,9 @@ export default function TripDetailPage({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border-2 border-dashed border-slate-200 p-5 text-slate-400">
               <p className="flex items-center gap-2 font-medium">
-                <FiCloud /> Weather
-              </p>
-              <p className="mt-1 text-sm">
                 <WeatherTile location={trip.destination} />
               </p>
+              <p className="mt-1 text-sm"></p>
             </div>
             <div className="rounded-2xl border-2 border-dashed border-slate-200 p-5 text-slate-400">
               <p className="flex items-center gap-2 font-medium">

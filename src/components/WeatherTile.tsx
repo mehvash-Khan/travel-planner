@@ -18,18 +18,34 @@ export function getWeatherIcon(code: number, isDay = true) {
       return isDay ? Sun : Moon; // Clear sky
     case 1:
     case 2:
-      return CloudSun; // Mainly clear / partly cloudy
+      return (
+        <>
+          <CloudSun />
+        </>
+      ); // Mainly clear / partly cloudy
     case 3:
-      return Cloud; // Overcast
+      return (
+        <>
+          <CloudSun />
+        </>
+      ); // Overcast
     case 45:
     case 48:
-      return CloudFog; // Fog
+      return (
+        <>
+          <CloudFog />
+        </>
+      ); // Fog
     case 51:
     case 53:
     case 55:
     case 56:
     case 57:
-      return CloudDrizzle; // Drizzle
+      return (
+        <>
+          <CloudDrizzle />
+        </>
+      ); // Drizzle
     case 61:
     case 63:
     case 65:
@@ -38,20 +54,37 @@ export function getWeatherIcon(code: number, isDay = true) {
     case 80:
     case 81:
     case 82:
-      return CloudRain; // Rain & showers
+      return (
+        <>
+          <CloudRain size={40} />
+        </>
+      ); // Rain & showers
     case 71:
     case 73:
     case 75:
     case 77:
     case 85:
     case 86:
-      return CloudSnow; // Snow
+      return (
+        <>
+          <CloudSnow />
+          Snow
+        </>
+      );
     case 95:
     case 96:
     case 99:
-      return CloudLightning; // Thunderstorm
+      return (
+        <>
+          <CloudLightning />
+        </>
+      ); // Thunderstorm
     default:
-      return Sun;
+      return (
+        <>
+          <Sun />
+        </>
+      );
   }
 }
 
@@ -65,13 +98,20 @@ export default function WeatherTile({ location }: { location: string }) {
     queryFn: async () => await getWeather(location),
   });
 
-  console.log(weatherData);
+  if (loading) return <p>loading</p>;
+  if (error) return <p>Weather details not found</p>;
+  if (!weatherData) return;
+
   return (
     <>
-      {loading && <p>loading</p>}
-      {error && <p>Error loading weather</p>}
-
-      {!loading && getWeatherIcon(weatherData.code)}
+      <div> {getWeatherIcon(weatherData.code)}</div>
+      <div>
+        <p className="text-2xl">{weatherData.current}</p>
+        <p className="text-xs">
+          H {weatherData.min} - L {weatherData.max}
+        </p>
+        <p className="text-xs">Currently in {location}</p>
+      </div>
     </>
   );
 }

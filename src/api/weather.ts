@@ -1,9 +1,10 @@
 export type WeatherType = {
   longitude: number;
   latitude: number;
-  min: number;
-  max: number;
+  min: string;
+  max: string;
   code: number;
+  current: string;
 };
 
 export default async function getWeather(location: string) {
@@ -18,20 +19,27 @@ export default async function getWeather(location: string) {
   const latitude = data.results[0].latitude;
 
   const foreCast = await fetch(
-    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto`,
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&current=temperature_2m`,
   );
   if (!foreCast.ok) {
-    throw new Error();
+    throw new Error("weather data not found");
   }
 
   const forecastresponse = await foreCast.json();
-
+  console.log(forecastresponse);
   const weather: WeatherType = {
     longitude: forecastresponse.longitude,
     latitude: forecastresponse.latitude,
-    min: forecastresponse.daily.temperature_2m_min[0],
-    max: forecastresponse.daily.temperature_2m_max[0],
+    min:
+      forecastresponse.daily.temperature_2m_min[0] +
+      forecastresponse.daily_units.temperature_2m_min,
+    max:
+      forecastresponse.daily.temperature_2m_max[0] +
+      forecastresponse.daily_units.temperature_2m_max,
     code: forecastresponse.daily.weather_code[0],
+    current:
+      forecastresponse.current.temperature_2m +
+      forecastresponse.current_units.temperature_2m,
   };
 
   return weather;

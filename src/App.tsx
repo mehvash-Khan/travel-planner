@@ -36,8 +36,6 @@ function App() {
     navigate(`/trips/${id}/update`);
   }
 
-  getWeather("Dubai");
-
   return (
     <>
       <h1 className="bg-pink-500 px-15 py-10 text-center text-6xl font-bold text-white">
