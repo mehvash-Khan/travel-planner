@@ -6,6 +6,7 @@ import ShowAllTripsPage from "./pages/ShowAllTripsPage";
 import { createTrip, getTrips, updateTrip, removeTrip } from "./api/trips";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import getWeather from "./api/weather";
 
 function App() {
   const [error, setError] = useState("");
@@ -34,6 +35,8 @@ function App() {
   function editTrip(id: string) {
     navigate(`/trips/${id}/update`);
   }
+
+  getWeather("Dubai");
 
   return (
     <>

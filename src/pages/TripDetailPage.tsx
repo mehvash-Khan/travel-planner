@@ -13,8 +13,7 @@ import {
 import BackButton from "../components/BackButton";
 
 import type { Trip } from "../types/Trip";
-import { useContext } from "react";
-import { CurrencyContext } from "../context/CurrencyProvider";
+import WeatherTile from "../components/WeatherTile";
 
 export default function TripDetailPage({
   trips,
@@ -26,8 +25,6 @@ export default function TripDetailPage({
   onEdit: (id: string) => void;
 }) {
   const { id } = useParams();
-
-  const { currency, setCurrency } = useContext(CurrencyContext);
 
   let result: Trip | undefined = trips.find((t) => t.id === id);
   let trip = result;
@@ -52,7 +49,7 @@ export default function TripDetailPage({
   const days = Math.abs(Math.floor((utc2 - utc1) / (1000 * 60 * 60 * 24)));
   const budget = new Intl.NumberFormat("en-AE", {
     style: "currency",
-    currency: currency,
+    currency: "AED",
     maximumFractionDigits: 0,
   }).format(trip.budget);
 
@@ -115,7 +112,9 @@ export default function TripDetailPage({
               <p className="flex items-center gap-2 font-medium">
                 <FiCloud /> Weather
               </p>
-              <p className="mt-1 text-sm">Coming soon</p>
+              <p className="mt-1 text-sm">
+                <WeatherTile location={trip.destination} />
+              </p>
             </div>
             <div className="rounded-2xl border-2 border-dashed border-slate-200 p-5 text-slate-400">
               <p className="flex items-center gap-2 font-medium">
